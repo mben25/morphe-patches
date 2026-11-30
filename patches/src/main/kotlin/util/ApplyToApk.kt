@@ -3,7 +3,7 @@
  * it only applies the patches in this project to an APK on disk and prints the result,
  * so fingerprint regressions are caught without going through Manager or the CLI.
  *
- * Usage: ./gradlew :patches:applyToApk --args "<apk> [outputDexDir] [--patches=mtcapsule|masareef|deviceinfo|stayfree|salaat|windy|speedtest|gcontacts|sigstick|packagename]"
+ * Usage: ./gradlew :patches:applyToApk --args "<apk> [outputDexDir] [--patches=mtcapsule|deviceinfo|stayfree|salaat|windy|speedtest|gcontacts|sigstick|packagename]"
  */
 
 package util
@@ -23,26 +23,6 @@ import app.deviceinfo.patches.telemetry.disableAllTelemetryPatch as deviceinfoDi
 import app.deviceinfo.patches.telemetry.removeAdServicesAttributionPatch
 import app.deviceinfo.patches.telemetry.removeAdvertisingIdPatch as deviceinfoRemoveAdvertisingIdPatch
 import app.deviceinfo.patches.telemetry.removeFirebaseComponentDiscoveryPatch
-import app.masareef.patches.ads.removeAdsPatch
-import app.masareef.patches.branding.amoledDarkThemePatch
-import app.masareef.patches.branding.fillAdaptiveIconPatch
-import app.masareef.patches.integrity.bypassLicenseCheckPatch
-import app.masareef.patches.subscription.unlockProPatch as masareefUnlockProPatch
-import app.masareef.patches.telemetry.deactivateFirebaseAnalyticsPatch
-import app.masareef.patches.telemetry.deactivateFirebaseCrashlyticsPatch
-import app.masareef.patches.telemetry.deactivateFirebasePerfPatch
-import app.masareef.patches.telemetry.disableAllTelemetryPatch
-import app.masareef.patches.telemetry.disableFacebookAdsPatch
-import app.masareef.patches.telemetry.disableFacebookAnalyticsPatch
-import app.masareef.patches.telemetry.disableFirebaseMessagingAnalyticsPatch
-import app.masareef.patches.telemetry.disableFirebaseSessionsPatch
-import app.masareef.patches.telemetry.disableGoogleAdsTrackingPatch
-import app.masareef.patches.telemetry.removeAdsServicesPatch
-import app.masareef.patches.telemetry.removeAdvertisingIdPatch
-import app.masareef.patches.telemetry.removeAppMeasurementPatch
-import app.masareef.patches.telemetry.removeCrashlyticsServicesPatch
-import app.masareef.patches.telemetry.removeFacebookServicesPatch
-import app.masareef.patches.telemetry.removeGoogleAnalyticsPatch
 import app.mtcapsule.patches.mtisland.unlockProPatch
 import app.salaat.patches.integrity.neutralizeSignatureCheckPatch
 import app.salaat.patches.location.fixMicrogLocationPatch
@@ -101,20 +81,6 @@ fun main(args: Array<String>) {
 
     Patcher(PatcherConfig(apkFile = apk, temporaryFilesPath = temporaryFiles)).use { patcher ->
         patcher += when (patchSet) {
-            "masareef" -> setOf(
-                bypassLicenseCheckPatch,
-                removeAdsPatch,
-                amoledDarkThemePatch,
-                fillAdaptiveIconPatch,
-                masareefUnlockProPatch,
-                disableAllTelemetryPatch,
-                removeAdvertisingIdPatch,
-                removeAppMeasurementPatch,
-                removeGoogleAnalyticsPatch,
-                removeCrashlyticsServicesPatch,
-                removeAdsServicesPatch,
-            )
-
             "deviceinfo" -> setOf(
                 removeAllAdsPatch,
                 removeFacebookAudienceNetworkInitPatch,
