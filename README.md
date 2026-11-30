@@ -15,7 +15,7 @@ an in-app QR scanner).
 | DeviceInfo | `com.ytheekshana.deviceinfo` | 3.4.4.0 | APK |
 | Google Contacts | `com.google.android.contacts` | 4.90.16.998876676 | APK |
 | Masareef | `com.appsqueue.masareef` | 2.5.2 | APK |
-| MT Capsule | `com.pryshedko.mtisland` | 17.3 (minSdk 32) | APK |
+| MT Capsule | `com.pryshedko.mtisland` | 20.0, 17.3 (minSdk 32) | APK |
 | Salaat First | `org.hicham.salaat` | 6.4.1 | APK |
 | SigStick | `com.sigstick.myapp` | 5.25.0 | APK |
 | Speedtest by Ookla | `org.zwanoo.android.speedtest` | 7.1.5, 7.1.2, 7.1.1 | APK |
@@ -46,9 +46,9 @@ A few targets need the right APK:
   `META-INF/services` files. Without them the online city search (the only one that
   understands Arabic) and the official Moroccan timetable silently fail.
   `Neutralize Signature Check` restores those files, so a merged APK is fine.
-- **MT Capsule** accepts versions newer than 17.3 as **experimental** targets. The
+- **MT Capsule** accepts versions newer than 20.0 as **experimental** targets. The
   patches are fingerprint based, so they may or may not resolve against a build they
-  were not verified on; if one fails to apply, downgrade to 17.3.
+  were not verified on; if one fails to apply, downgrade to 20.0.
 
 ### Notable patches
 
