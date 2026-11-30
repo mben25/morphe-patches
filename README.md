@@ -12,7 +12,7 @@ an in-app QR scanner).
 
 | App | Package | Verified version | File type |
 | --- | --- | --- | --- |
-| DeviceInfo | `com.ytheekshana.deviceinfo` | 3.4.4.0 | APK |
+| DeviceInfo | `com.ytheekshana.deviceinfo` | 3.4.4.7, 3.4.4.0 | APK |
 | Google Contacts | `com.google.android.contacts` | 4.90.16.998876676 | APK |
 | Masareef | `com.appsqueue.masareef` | 2.5.2 | APK |
 | MT Capsule | `com.pryshedko.mtisland` | 20.0, 17.3 (minSdk 32) | APK |
