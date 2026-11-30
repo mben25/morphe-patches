@@ -18,7 +18,7 @@ an in-app QR scanner).
 | MT Capsule | `com.pryshedko.mtisland` | 17.3 (minSdk 32) | APK |
 | Salaat First | `org.hicham.salaat` | 6.4.1 | APK |
 | SigStick | `com.sigstick.myapp` | 5.25.0 | APK |
-| Speedtest by Ookla | `org.zwanoo.android.speedtest` | 7.1.2, 7.1.1 | APK |
+| Speedtest by Ookla | `org.zwanoo.android.speedtest` | 7.1.5, 7.1.2, 7.1.1 | APK |
 | StayFree | `com.burockgames.timeclocker` | 20.20.0 | XAPK |
 | Windy | `com.windyty.android` | 51.3.2, 51.2.1, 51.0.1 | APK |
 
