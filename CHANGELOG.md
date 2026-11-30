@@ -1,3 +1,10 @@
+## [1.21.0](https://github.com/mben25/morphe-patches/compare/v1.20.0...v1.21.0) (2026-11-30)
+
+### ✨ New Features
+
+* remove the AliExpress, Infinity for Reddit+ & Infinity for Reddit (Patreon) patches ([89f90cc](https://github.com/mben25/morphe-patches/commit/89f90cc082f0e91d216fa8da70db6f0a0d6f7e79))
+* remove the AliExpress, Infinity for Reddit+ & Infinity for Reddit (Patreon) patches ([5f9b89b](https://github.com/mben25/morphe-patches/commit/5f9b89b92a144cb1e7f27c6cf783cfcea8b21073))
+
 ## [1.20.0](https://github.com/mben25/morphe-patches/compare/v1.19.3...v1.20.0) (2026-11-13)
 
 ### ✨ New Features
