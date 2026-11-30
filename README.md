@@ -17,7 +17,7 @@ an in-app QR scanner).
 | Masareef | `com.appsqueue.masareef` | 2.5.2 | APK |
 | MT Capsule | `com.pryshedko.mtisland` | 20.0, 17.3 (minSdk 32) | APK |
 | Salaat First | `org.hicham.salaat` | 6.4.1 | APK |
-| SigStick | `com.sigstick.myapp` | 5.25.0 | APK |
+| SigStick | `com.sigstick.myapp` | 5.28.1 | APK |
 | Speedtest by Ookla | `org.zwanoo.android.speedtest` | 7.1.5, 7.1.2, 7.1.1 | APK |
 | StayFree | `com.burockgames.timeclocker` | 20.20.0 | XAPK |
 | Windy | `com.windyty.android` | 51.4.4, 51.3.2, 51.2.1, 51.0.1 | APK |
@@ -46,6 +46,10 @@ A few targets need the right APK:
   `META-INF/services` files. Without them the online city search (the only one that
   understands Arabic) and the official Moroccan timetable silently fail.
   `Neutralize Signature Check` restores those files, so a merged APK is fine.
+- **SigStick** 5.28.1 is the first R8-obfuscated build, so 5.25.0 is no longer
+  supported. Use a download that carries the `arm64-v8a` libraries: an `.xapk`
+  with only the `config.armeabi_v7a` split installs only on phones that still run
+  32-bit apps.
 - **MT Capsule** accepts versions newer than 20.0 as **experimental** targets. The
   patches are fingerprint based, so they may or may not resolve against a build they
   were not verified on; if one fails to apply, downgrade to 20.0.
