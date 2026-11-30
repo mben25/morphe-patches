@@ -12,11 +12,8 @@ an in-app QR scanner).
 
 | App | Package | Verified version | File type |
 | --- | --- | --- | --- |
-| AliExpress | `com.alibaba.aliexpresshd` | 8.162.8 | APKM (split bundle) |
 | DeviceInfo | `com.ytheekshana.deviceinfo` | 3.4.4.0 | APK |
 | Google Contacts | `com.google.android.contacts` | 4.90.16.998876676 | APK |
-| Infinity for Reddit+ | `ml.docilealligator.infinityforreddit.plus` | 8.3.4 | APK |
-| Infinity for Reddit (Patreon) | `ml.docilealligator.infinityforreddit.patreon` | 8.3.4 | APK |
 | Masareef | `com.appsqueue.masareef` | 2.5.2 | APK |
 | MT Capsule | `com.pryshedko.mtisland` | 17.3 (minSdk 32) | APK |
 | Salaat First | `org.hicham.salaat` | 6.4.1 | APK |
@@ -34,7 +31,7 @@ A few targets need the right APK:
   saved original and reuses it on every repatch. If you already patched from a
   merged APK, delete StayFree's saved original in the Manager's APK settings, then
   pick the `.xapk`.
-- **AliExpress** and **StayFree** ship as Play split bundles. Patch the *merged
+- **StayFree** ships as a Play split bundle. Patch the *merged
   universal* APK, never the bare base — StayFree's base alone fails to install on
   Android 14+ with `INSTALL_FAILED_NO_MATCHING_ABIS`. Merge with
   [APKEditor](https://github.com/REAndroid/APKEditor) (`java -jar APKEditor.jar m -i
@@ -52,8 +49,6 @@ A few targets need the right APK:
 - **MT Capsule** accepts versions newer than 17.3 as **experimental** targets. The
   patches are fingerprint based, so they may or may not resolve against a build they
   were not verified on; if one fails to apply, downgrade to 17.3.
-- **Infinity for Reddit** is not pinned to a version at all — every anchor resolves
-  from a stable literal rather than the version name — but only 8.3.4 is verified.
 
 ### Notable patches
 
@@ -69,12 +64,10 @@ every release. Highlights:
 | Remove Google Login | SigStick | Removes "Sign in with Google" everywhere; the app keeps its anonymous account. Disabled by default. |
 | Remove Settings Links / Disable Send Logs to Developer | SigStick | Drop Follow Us, Email Us, Terms of Service, Privacy Policy and Send Logs from Settings; the log export and in-memory log buffer are stubbed too. Enabled by default. |
 | Unlock Ad-Free | Speedtest | Removes ads and unlocks ad-free status. |
-| Spoof client (Infinity) | Infinity for Reddit | Swaps in your own Reddit OAuth credentials so the app keeps working. Needs a client ID. |
-| Modify login WebView (Infinity) | Infinity for Reddit | Gives Reddit's login page a Chrome user agent and JavaScript so in-app login stops failing (port of Patcheddit's). Enabled by default. |
 | Local data backup | StayFree | Export/restore usage history, limits and settings to a local zip — no Google account. |
 | Local device sync | StayFree | Pairs with the browser extension over your LAN, so nothing goes to StayFree/SensorTower. |
 | In-app QR scanner | StayFree | Scans the extension's pairing QR inside the app, via ZXing (no Play Services). |
-| AMOLED dark mode | AliExpress, Masareef, DeviceInfo, Google Contacts, SigStick | Pure-black backgrounds; on AliExpress it also unblacklists Xiaomi devices, on DeviceInfo and Google Contacts it covers both the default palette and "Use system colors". |
+| AMOLED dark mode | Masareef, DeviceInfo, Google Contacts, SigStick | Pure-black backgrounds; on DeviceInfo and Google Contacts it covers both the default palette and "Use system colors". |
 | Remove Donate Screen | DeviceInfo | Removes every entry into the Donate screen (Settings, overflow menu, About) and closes it if anything still opens it. |
 | Bypass License Check | Masareef | Stubs the pairip signature/license check that otherwise rejects the re-signed APK. No-op on the verified 2.5.2 target (pairip was added in 2.6.1); kept for later pairip builds. |
 | Neutralize Signature Check | Salaat First | Stubs the anti-tamper check that `System.exit(0)`s a re-signed build, and restores the `META-INF/services` files that merge tools strip. Required by every other Salaat patch. Enabled by default. |
@@ -93,16 +86,6 @@ its `AMOLED Dark Theme` and `Remove Google Login` are disabled.
 
 ### ⚠️ Patches that need setup
 
-- **Spoof client (Infinity)** requires an OAuth **client ID** from
-  [reddit.com/prefs/apps](https://www.reddit.com/prefs/apps) (create an *installed
-  app*). Without it the patch fails rather than shipping stock credentials. The
-  **redirect URI** defaults to `redreader://rr_oauth_redir` and the **user agent** to
-  `org.quantumbadger.redreader/1.25.1`; the redirect URI must match what you entered on
-  Reddit *exactly* or login fails at the callback, so change it there or here until the
-  two agree. Blank the user agent to keep the app's own. Both Infinity patches here
-  replace Patcheddit's (`Spoof client` and `Modify login WebView`), so leave the
-  Patcheddit bundle unselected for Infinity: selecting both makes its patches rewrite
-  the same literals and `loadUrl` calls first.
 - **Local device sync** (StayFree) needs the patched browser extension on the other
   end; the app serves sync on port `8787`.
 - **Add microG support** (Google Contacts) needs **microG** already installed —
