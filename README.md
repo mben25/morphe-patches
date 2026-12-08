@@ -19,6 +19,7 @@ an in-app QR scanner).
 | SigStick | `com.sigstick.myapp` | 5.28.1 | APK |
 | Speedtest by Ookla | `org.zwanoo.android.speedtest` | 7.1.5, 7.1.2, 7.1.1 | APK |
 | StayFree | `com.burockgames.timeclocker` | 20.20.0 | XAPK |
+| Strava | `com.strava` | 491.10 | XAPK |
 | Windy | `com.windyty.android` | 51.4.4, 51.3.2, 51.2.1, 51.0.1 | APK |
 
 Any app not listed above is **not** supported by this bundle.
@@ -41,6 +42,9 @@ A few targets need the right APK:
   Online converters are the usual cause. Some mergers also drop `META-INF/services`,
   which crashes StayFree on launch with `Module with the Main dispatcher is missing`;
   every StayFree patch now restores those files automatically.
+- **Strava:** give Morphe Manager the original `.xapk` and let it merge the splits.
+  The base `com.strava.apk` on its own ships no native libraries and declares required
+  ABI/density splits, so it will not install.
 - **Salaat First** is often passed around as a merged APK that has lost its
   `META-INF/services` files. Without them the online city search (the only one that
   understands Arabic) and the official Moroccan timetable silently fail.
@@ -76,7 +80,12 @@ every release. Highlights:
 | Fix Location Detection on microG | Salaat First | Asks for a quick high-accuracy fix so "locating" no longer hangs for 10 minutes on microG devices. Enabled by default. |
 | Add microG support | Google Contacts | Signs in to your Google account through microG instead of Play services, so contacts sync, Phenotype and push work on a de-Googled phone. Enabled by default; needs microG installed, and cannot be used with a root (mount) install. |
 | Change package name | All apps | Installs the patched app under a package name you choose (Clone app without the `.morphe` default). Disabled by default. |
-| Disable All Telemetry | 7 apps | One switch per app that pulls in that app's full analytics/tracking removal. |
+| Unlock Premium | Strava | Spoofs a PAID subscription (expiry 2099) and opens every product-access gate: training analysis, advanced stats, Runna-gated features. Client-side only. Enabled by default. |
+| Remove upsells & promos | Strava | Hides subscription banners, upgrade sheets and screens, sponsored/promo feed cards, the Performance Predictions banner and the Settings "Subscriptions" section. Enabled by default; each group can be switched back on in Extra Settings. |
+| Extra settings screen | Strava | Adds an "Extra Settings" row to Settings with runtime toggles for the upsell groups, celebration pop-ups and a recording-screen touch lock. Enabled by default. |
+| Unlock share designs | Strava | Every share-image/sticker design becomes selectable. Enabled by default. |
+| Custom accent color / Custom map route color | Strava | Replace Strava orange app-wide, and the map route line color, with a color you pick. Disabled by default. |
+| Disable All Telemetry | 8 apps | One switch per app that pulls in that app's full analytics/tracking removal. |
 
 Most telemetry and ad-removal patches ship **disabled by default** — enable the ones
 you want in Morphe Manager. Every DeviceInfo patch (including `AMOLED Dark Theme`,
@@ -84,7 +93,12 @@ you want in Morphe Manager. Every DeviceInfo patch (including `AMOLED Dark Theme
 disabled by default, as is Google Contacts' `AMOLED Dark Theme` (its `Add microG
 support` stays enabled). SigStick's `Unlock Premium`, `Disable All Telemetry`,
 `Remove Settings Links` and `Disable Send Logs to Developer` are enabled by default;
-its `AMOLED Dark Theme` and `Remove Google Login` are disabled.
+its `AMOLED Dark Theme` and `Remove Google Login` are disabled. Strava's `Unlock Premium`,
+`Unlock share designs`, `Disable All Telemetry` (Strava's own Snowplow analytics plus Braze,
+Embrace, Sentry, Facebook, Google Analytics, Iterable and Mapbox telemetry), `Remove upsells &
+promos` and `Extra settings screen` are enabled by default; its `AMOLED Dark Theme`,
+`Custom accent color`, `Custom map route color`, `Custom app name`, `Force password login`,
+`Unlock SuperUser debug console` and `Extract native libraries` are disabled.
 
 ### ⚠️ Patches that need setup
 
@@ -97,6 +111,9 @@ its `AMOLED Dark Theme` and `Remove Google Login` are disabled.
   spoofs Contacts' rotated signing certificate (`e4cf6254…`, the one Android 13+ reports);
   on an older device the platform uses the original `ee3e2b5d…` key instead and sign-in
   will not be granted.
+
+- **Force password login** (Strava) only works if your account has a password. On an
+  account that logs in with emailed codes it blocks both log-in and sign-up, so leave it off.
 
 - **Change package name** (all apps) requires the **package name** to install as
   (`com.example.app` form); it has no default and fails at apply time without one. The
