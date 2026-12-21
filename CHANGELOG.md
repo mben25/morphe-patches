@@ -1,3 +1,9 @@
+## [1.23.1](https://github.com/mben25/morphe-patches/compare/v1.23.0...v1.23.1) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* **Masareef:** keep dragging a category past one row in the reorder list ([31980c6](https://github.com/mben25/morphe-patches/commit/31980c654f8138e21c07e12728431e7f4e7ce1d5))
+
 ## [1.23.0](https://github.com/mben25/morphe-patches/compare/v1.22.0...v1.23.0) (2026-12-08)
 
 ### ✨ New Features
