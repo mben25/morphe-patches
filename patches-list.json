@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.23.1",
+  "version": "1.24.0",
   "patches": [
     {
       "name": "AMOLED Dark Theme",
@@ -1820,6 +1820,34 @@
           "targets": [
             {
               "version": "5.28.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove Tell us about yourself",
+      "description": "Never shows the \"Tell us about yourself\" screen (gender, social media fan, student, gamer, …) that asks for demographic information.",
+      "default": true,
+      "dependencies": [
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.burockgames.timeclocker",
+          "name": "StayFree",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#4E7CFF",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "20.20.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,

@@ -1,3 +1,9 @@
+## [1.24.0](https://github.com/mben25/morphe-patches/compare/v1.23.1...v1.24.0) (2026-12-21)
+
+### ✨ New Features
+
+* **StayFree:** add `Remove Tell us about yourself` to skip the demographic survey screen ([06310a6](https://github.com/mben25/morphe-patches/commit/06310a60258ba60a3ea8ed823a73f56c90560e96))
+
 ## [1.23.1](https://github.com/mben25/morphe-patches/compare/v1.23.0...v1.23.1) (2026-12-21)
 
 ### 🐛 Bug Fixes
