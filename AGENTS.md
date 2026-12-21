@@ -14,7 +14,7 @@ verified against 15.7, minSdk 32).
 ```bash
 ./gradlew buildAndroid                 # build the bundle -> patches/build/libs/patches-*.mpp
 ./gradlew :patches:buildAndroid clean  # what CI runs to verify compilation
-./gradlew :patches:applyToApk --args "<path-to.apk> [outputDexDir] [--patches=mtcapsule|masareef|deviceinfo]"
+./gradlew :patches:applyToApk --args "<path-to.apk> [outputDexDir] [--patches=mtcapsule|deviceinfo]"
 ./gradlew :patches:generatePatchesList # regenerates patches-list.json (release only)
 ```
 
