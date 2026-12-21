@@ -30,3 +30,27 @@ object DemographicPromptLauncherFingerprint : Fingerprint(
             } == true
     },
 )
+
+/**
+ * `PromptTypeKt.showPromo(MainActivity)`: picks the next home-screen prompt — the "Rate StayFree"
+ * dialog, the Play in-app review sheet or the demographic survey — and returns true if one was shown.
+ */
+object ShowPromoFingerprint : Fingerprint(
+    definingClass = "Lcom/burockgames/timeclocker/common/enums/PromptTypeKt;",
+    name = "showPromo",
+)
+
+/**
+ * Remote-config rollout percentage of the "Thanks for using StayFree… Take the survey" dialog
+ * (`Lf14;->j()I` in 20.20.0). The dialog shows only when the user's rollout id is <= this value.
+ */
+object StayFreeSurveyRolloutFingerprint : Fingerprint(
+    returnType = "I",
+    strings = listOf("rollout_percentage_stayfree_survey"),
+)
+
+/** Flutter `in_app_review` plugin's `onMethodCall` (`Lcd5;` in 20.20.0). */
+object InAppReviewMethodCallFingerprint : Fingerprint(
+    name = "onMethodCall",
+    strings = listOf("InAppReviewPlugin", "requestReview"),
+)

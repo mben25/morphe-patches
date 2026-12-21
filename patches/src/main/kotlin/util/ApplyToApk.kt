@@ -38,6 +38,7 @@ import app.stayfree.patches.backup.localDataBackupPatch
 import app.stayfree.patches.drawer.removeFollowUsPatch
 import app.stayfree.patches.dashboard.removePairDevicesBannerPatch
 import app.stayfree.patches.ui.removeDemographicPromptPatch
+import app.stayfree.patches.ui.removeRatingPromptsPatch
 import app.stayfree.patches.drawer.removeMyFriendsPatch
 import app.stayfree.patches.inbox.removeInboxControlPatch
 import app.stayfree.patches.login.hidePairedDevicesGoogleSignInPatch
@@ -129,6 +130,7 @@ fun main(args: Array<String>) {
                 removeMyFriendsPatch,
                 removePairDevicesBannerPatch,
                 removeDemographicPromptPatch,
+                removeRatingPromptsPatch,
                 // Ships disabled; included here so its fingerprint is still verified.
                 qrPairingProbePatch,
             )
