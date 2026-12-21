@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.24.0",
+  "version": "1.25.0",
   "patches": [
     {
       "name": "AMOLED Dark Theme",
@@ -1918,6 +1918,34 @@
     {
       "name": "Remove pair devices banner",
       "description": "Removes the \"Tap to pair your devices for the best StayFree experience!\" banner from the dashboard and the \"Cross Platform is here\" sheet it opens (Google login on each device, \"Share Download Links\").",
+      "default": true,
+      "dependencies": [
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.burockgames.timeclocker",
+          "name": "StayFree",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#4E7CFF",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "20.20.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove rating and survey popups",
+      "description": "Never shows the \"Rate StayFree\" dialog, the Play Store review sheet or the \"Thanks for using StayFree… Take the survey\" popup.",
       "default": true,
       "dependencies": [
         "ResourcePatch"

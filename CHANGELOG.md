@@ -1,3 +1,9 @@
+## [1.25.0](https://github.com/mben25/morphe-patches/compare/v1.24.0...v1.25.0) (2026-12-21)
+
+### ✨ New Features
+
+* **StayFree:** add `Remove rating and survey popups` to hide the rate-us dialog, Play review sheet and survey popup ([cc74ded](https://github.com/mben25/morphe-patches/commit/cc74ded935c9bd1afb773798a2c43b0ef0c2631b))
+
 ## [1.24.0](https://github.com/mben25/morphe-patches/compare/v1.23.1...v1.24.0) (2026-12-21)
 
 ### ✨ New Features

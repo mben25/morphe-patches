@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T20:44:39",
-  "description": "## [1.24.0](https://github.com/mben25/morphe-patches/compare/v1.23.1...v1.24.0) (2026-12-21)\n\n### ✨ New Features\n\n* **StayFree:** add `Remove Tell us about yourself` to skip the demographic survey screen ([06310a6](https://github.com/mben25/morphe-patches/commit/06310a60258ba60a3ea8ed823a73f56c90560e96))",
-  "download_url": "https://github.com/mben25/morphe-patches/releases/download/v1.24.0/patches-1.24.0.mpp",
+  "created_at": "2026-12-21T20:57:34",
+  "description": "## [1.25.0](https://github.com/mben25/morphe-patches/compare/v1.24.0...v1.25.0) (2026-12-21)\n\n### ✨ New Features\n\n* **StayFree:** add `Remove rating and survey popups` to hide the rate-us dialog, Play review sheet and survey popup ([cc74ded](https://github.com/mben25/morphe-patches/commit/cc74ded935c9bd1afb773798a2c43b0ef0c2631b))",
+  "download_url": "https://github.com/mben25/morphe-patches/releases/download/v1.25.0/patches-1.25.0.mpp",
   "signature_download_url": "",
-  "version": "1.24.0"
+  "version": "1.25.0"
 }
