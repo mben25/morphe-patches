@@ -76,6 +76,7 @@ every release. Highlights:
 | In-app QR scanner | StayFree | Scans the extension's pairing QR inside the app, via ZXing (no Play Services). |
 | Remove Tell us about yourself | StayFree | Never shows the demographic survey (gender, student, gamer, …). Enabled by default. |
 | Remove rating and survey popups | StayFree | Never shows the "Rate StayFree" dialog, the Play Store review sheet or the "Take the survey" popup. Enabled by default. |
+| Custom icon | StayFree | Replaces the launcher icon with your own mipmap PNGs (same folder layout as YouTube's *Custom branding*). Disabled by default. |
 | AMOLED dark mode | DeviceInfo, Google Contacts, SigStick | Pure-black backgrounds; on DeviceInfo and Google Contacts it covers both the default palette and "Use system colors". |
 | Remove Donate Screen | DeviceInfo | Removes every entry into the Donate screen (Settings, overflow menu, About) and closes it if anything still opens it. |
 | Neutralize Signature Check | Salaat First | Stubs the anti-tamper check that `System.exit(0)`s a re-signed build, and restores the `META-INF/services` files that merge tools strip. Required by every other Salaat patch. Enabled by default. |
@@ -106,6 +107,10 @@ promos` and `Extra settings screen` are enabled by default; its `AMOLED Dark The
 
 - **Local device sync** (StayFree) needs the patched browser extension on the other
   end; the app serves sync on port `8787`.
+- **Custom icon** (StayFree) needs a **folder**, not a picked image: `mipmap-mdpi` …
+  `mipmap-xxxhdpi`, each holding `morphe_adaptive_background_custom.png` and
+  `morphe_adaptive_foreground_custom.png` (108/162/216/324/432 px). A folder made for
+  YouTube's *Custom branding* works as is. The in-app alternative icons are left unchanged.
 - **Add microG support** (Google Contacts) needs **microG** already installed —
   [MicroG-RE](https://github.com/WSTxda/MicroG-RE) or ReVanced GmsCore — and an account
   added inside it. It is **unavailable for root (mount) installs**: a mount install keeps
