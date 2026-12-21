@@ -1,3 +1,9 @@
+## [1.26.0](https://github.com/mben25/morphe-patches/compare/v1.25.0...v1.26.0) (2026-12-21)
+
+### ✨ New Features
+
+* add `Custom icon` patch to use a folder of mipmap icons as the launcher icon ([ea4fbaa](https://github.com/mben25/morphe-patches/commit/ea4fbaa74e13e1a19b8bbded2472b903af549035))
+
 ## [1.25.0](https://github.com/mben25/morphe-patches/compare/v1.24.0...v1.25.0) (2026-12-21)
 
 ### ✨ New Features
