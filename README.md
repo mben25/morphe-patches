@@ -15,7 +15,7 @@ an in-app QR scanner).
 | DeviceInfo | `com.ytheekshana.deviceinfo` | 3.4.5.2, 3.4.4.7, 3.4.4.0 | APK |
 | Google Contacts | `com.google.android.contacts` | 4.90.16.998876676 | APK |
 | MT Capsule | `com.pryshedko.mtisland` | 20.8, 20.0, 17.3 (minSdk 32) | APK |
-| Salaat First | `org.hicham.salaat` | 6.4.1 | APK |
+| Salaat First | `org.hicham.salaat` | 6.4.2, 6.4.1 | APK |
 | SigStick | `com.sigstick.myapp` | 5.33.1, 5.28.1 | APK |
 | Speedtest by Ookla | `org.zwanoo.android.speedtest` | 7.1.5, 7.1.2, 7.1.1 | APK |
 | StayFree | `com.burockgames.timeclocker` | 20.20.0 | XAPK |
