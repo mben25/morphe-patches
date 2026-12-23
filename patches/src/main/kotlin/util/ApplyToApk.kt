@@ -3,7 +3,7 @@
  * it only applies the patches in this project to an APK on disk and prints the result,
  * so fingerprint regressions are caught without going through Manager or the CLI.
  *
- * Usage: ./gradlew :patches:applyToApk --args "<apk> [outputDexDir] [--patches=mtcapsule|deviceinfo|stayfree|salaat|windy|speedtest|gcontacts|sigstick|strava|packagename]"
+ * Usage: ./gradlew :patches:applyToApk --args "<apk> [outputDexDir] [--patches=mtcapsule|deviceinfo|stayfree|salaat|windy|speedtest|gcontacts|sigstick|strava|packagename|customicon]"
  */
 
 package util
@@ -35,7 +35,7 @@ import app.speedtest.patches.ads.unlockAdFreePatch
 import app.speedtest.patches.telemetry.disableAllTelemetryPatch as speedtestDisableAllTelemetryPatch
 import app.speedtest.patches.telemetry.noAnalyticsPatch
 import app.stayfree.patches.backup.localDataBackupPatch
-import app.stayfree.patches.branding.customIconPatch
+import app.universal.patches.branding.customIconPatch
 import app.stayfree.patches.drawer.removeFollowUsPatch
 import app.stayfree.patches.dashboard.removePairDevicesBannerPatch
 import app.stayfree.patches.ui.removeDemographicPromptPatch
@@ -158,6 +158,9 @@ fun main(args: Array<String>) {
                     ?: "com.example.renamed"
                 setOf(changePackageNamePatch)
             }
+
+            // Universal; needs CUSTOM_ICON=<icon folder>.
+            "customicon" -> setOf(customIconPatch.apply { options["customIcon"] = File(System.getenv("CUSTOM_ICON")).absolutePath })
 
             "gcontacts" -> setOf(gcontactsMicrogSupportPatch, gcontactsAmoledDarkThemePatch)
 

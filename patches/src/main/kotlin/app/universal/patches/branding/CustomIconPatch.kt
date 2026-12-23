@@ -1,10 +1,10 @@
-package app.stayfree.patches.branding
+package app.universal.patches.branding
 
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.folderOption
 import app.morphe.patcher.patch.resourcePatch
-import app.stayfree.patches.shared.Constants.COMPATIBILITY_STAYFREE
+import org.w3c.dom.Element
 import java.io.File
 import java.util.logging.Logger
 
@@ -53,10 +53,9 @@ private fun customIconFiles(path: String): List<File>? {
 @Suppress("unused")
 val customIconPatch = resourcePatch(
     name = "Custom icon",
-    description = "Replaces the StayFree launcher icon with icons from a folder.",
+    description = "Replaces the app's launcher icon with icons from a folder.",
     default = false,
 ) {
-    compatibleWith(COMPATIBILITY_STAYFREE)
 
     val customIcon by folderOption(
         key = "customIcon",
@@ -84,20 +83,52 @@ val customIconPatch = resourcePatch(
             file.copyTo(get("res/${file.parentFile.name}/${file.name}").apply { parentFile.mkdirs() }, overwrite = true)
         }
 
-        // Swap only the two layers of the default adaptive icon; its themed (monochrome) layer stays.
-        // The in-app alternative icons (ic_launcher_custom_*) are left as they are.
-        val icons = get("res").listFiles().orEmpty()
-            .filter { it.isDirectory && it.name.startsWith("mipmap-anydpi") }
-            .flatMap { listOf(it.resolve("ic_launcher.xml"), it.resolve("ic_launcher_round.xml")) }
-            .filter(File::isFile)
-        if (icons.isEmpty()) throw PatchException("Could not find the adaptive @mipmap/ic_launcher icon")
+        // The icons the launcher shows: the application's, plus any enabled launcher activity's own.
+        // Disabled aliases (in-app alternative icons) are left as they are.
+        val iconRefs = document("AndroidManifest.xml").use { document ->
+            val application = document.getElementsByTagName("application").item(0) as Element
+            val launchers = listOf("activity", "activity-alias").flatMap { tag ->
+                document.getElementsByTagName(tag).let { nodes -> (0 until nodes.length).map { nodes.item(it) as Element } }
+            }.filter {
+                it.getAttribute("android:enabled") != "false" &&
+                    it.getElementsByTagName("category").let { c ->
+                        (0 until c.length).any { i -> (c.item(i) as Element).getAttribute("android:name") == "android.intent.category.LAUNCHER" }
+                    }
+            }
+            (launchers + application).flatMap { listOf(it.getAttribute("android:icon"), it.getAttribute("android:roundIcon")) }
+                .filter { it.startsWith("@mipmap/") || it.startsWith("@drawable/") }
+                .toSet()
+        }
+        if (iconRefs.isEmpty()) throw PatchException("Could not find the launcher icon in the manifest")
 
-        icons.forEach { icon ->
-            icon.writeText(
-                icon.readText()
-                    .replace(Regex("""(<background[^>]*android:drawable=")[^"]*"""), "$1@mipmap/$BACKGROUND")
-                    .replace(Regex("""(<foreground[^>]*android:drawable=")[^"]*"""), "$1@mipmap/$FOREGROUND"),
-            )
+        val resDirs = get("res").listFiles().orEmpty().filter(File::isDirectory)
+        iconRefs.forEach { ref ->
+            val (type, name) = ref.removePrefix("@").split('/', limit = 2)
+            val adaptive = resDirs.filter { it.name.startsWith("$type-anydpi") }
+                .map { it.resolve("$name.xml") }
+                .filter { it.isFile && "<adaptive-icon" in it.readText() }
+
+            if (adaptive.isEmpty()) {
+                // Legacy PNG-only icon: add an adaptive one under the same name for API 26+.
+                get("res/$type-anydpi-v26/$name.xml").apply { parentFile.mkdirs() }.writeText(
+                    """
+                    <?xml version="1.0" encoding="utf-8"?>
+                    <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+                        <background android:drawable="@mipmap/$BACKGROUND" />
+                        <foreground android:drawable="@mipmap/$FOREGROUND" />
+                    </adaptive-icon>
+                    """.trimIndent(),
+                )
+            }
+
+            // Swap only the two layers; a themed (monochrome) layer stays.
+            adaptive.forEach { icon ->
+                icon.writeText(
+                    icon.readText()
+                        .replace(Regex("""(<background[^>]*android:drawable=")[^"]*"""), "$1@mipmap/$BACKGROUND")
+                        .replace(Regex("""(<foreground[^>]*android:drawable=")[^"]*"""), "$1@mipmap/$FOREGROUND"),
+                )
+            }
         }
     }
 }
