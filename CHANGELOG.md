@@ -1,3 +1,9 @@
+## [1.28.0](https://github.com/mben25/morphe-patches/compare/v1.27.1...v1.28.0) (2026-12-23)
+
+### ✨ New Features
+
+* add `Remove Review Popup` and `Disable License Check` to stop review dialogs and Play Store redirects ([b8cb001](https://github.com/mben25/morphe-patches/commit/b8cb00138740bf413490624755b0df35c5b1df48))
+
 ## [1.27.1](https://github.com/mben25/morphe-patches/compare/v1.27.0...v1.27.1) (2026-12-23)
 
 ### 🚀 Updated App Support
