@@ -14,7 +14,7 @@ an in-app QR scanner).
 | --- | --- | --- | --- |
 | DeviceInfo | `com.ytheekshana.deviceinfo` | 3.4.4.7, 3.4.4.0 | APK |
 | Google Contacts | `com.google.android.contacts` | 4.90.16.998876676 | APK |
-| MT Capsule | `com.pryshedko.mtisland` | 20.0, 17.3 (minSdk 32) | APK |
+| MT Capsule | `com.pryshedko.mtisland` | 20.8, 20.0, 17.3 (minSdk 32) | APK |
 | Salaat First | `org.hicham.salaat` | 6.4.1 | APK |
 | SigStick | `com.sigstick.myapp` | 5.33.1, 5.28.1 | APK |
 | Speedtest by Ookla | `org.zwanoo.android.speedtest` | 7.1.5, 7.1.2, 7.1.1 | APK |
@@ -53,9 +53,9 @@ A few targets need the right APK:
   supported. Use a download that carries the `arm64-v8a` libraries: an `.xapk`
   with only the `config.armeabi_v7a` split installs only on phones that still run
   32-bit apps.
-- **MT Capsule** accepts versions newer than 20.0 as **experimental** targets. The
+- **MT Capsule** accepts versions newer than 20.8 as **experimental** targets. The
   patches are fingerprint based, so they may or may not resolve against a build they
-  were not verified on; if one fails to apply, downgrade to 20.0.
+  were not verified on; if one fails to apply, downgrade to 20.8.
 
 ### Notable patches
 
