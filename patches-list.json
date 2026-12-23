@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.26.0",
+  "version": "1.27.0",
   "patches": [
     {
       "name": "AMOLED Dark Theme",
@@ -298,28 +298,10 @@
     },
     {
       "name": "Custom icon",
-      "description": "Replaces the StayFree launcher icon with icons from a folder.",
+      "description": "Replaces the app's launcher icon with icons from a folder.",
       "default": false,
       "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.burockgames.timeclocker",
-          "name": "StayFree",
-          "description": null,
-          "apkFileType": "XAPK",
-          "appIconColor": "#4E7CFF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "20.20.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
+      "compatiblePackages": null,
       "options": [
         {
           "key": "customIcon",

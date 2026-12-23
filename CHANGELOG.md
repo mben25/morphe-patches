@@ -1,3 +1,9 @@
+## [1.27.0](https://github.com/mben25/morphe-patches/compare/v1.26.0...v1.27.0) (2026-12-23)
+
+### ✨ New Features
+
+* make `Custom icon` work on any app ([691f5fd](https://github.com/mben25/morphe-patches/commit/691f5fd649c1d435d130b77510b2bddf2d455e2a))
+
 ## [1.26.0](https://github.com/mben25/morphe-patches/compare/v1.25.0...v1.26.0) (2026-12-21)
 
 ### ✨ New Features
