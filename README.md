@@ -20,7 +20,7 @@ an in-app QR scanner).
 | Speedtest by Ookla | `org.zwanoo.android.speedtest` | 7.1.5, 7.1.2, 7.1.1 | APK |
 | StayFree | `com.burockgames.timeclocker` | 20.20.0 | XAPK |
 | Strava | `com.strava` | 491.10 | XAPK |
-| Windy | `com.windyty.android` | 51.4.4, 51.3.2, 51.2.1, 51.0.1 | APK |
+| Windy | `com.windyty.android` | 51.5.0, 51.4.4, 51.3.2, 51.2.1, 51.0.1 | APK |
 
 Any app not listed above is **not** supported by this bundle.
 
