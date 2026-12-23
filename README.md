@@ -65,6 +65,8 @@ every release. Highlights:
 | Patch | App | What it does |
 | --- | --- | --- |
 | Unlock Pro | MT Capsule | Unlocks all pro features without a purchase. |
+| Remove Review Popup | MT Capsule | Never shows the "Leave positive review?" dialog. Enabled by default. |
+| Disable License Check | MT Capsule | Skips the pairip Play license check, which opened the Play Store when the capsule service started. Enabled by default. |
 | Unlock all premium features | StayFree | Every theme and custom app icon, without levels, pairing or sign-up. |
 | Unlock Premium | Windy | Premium UI and features client-side (server-side data still needs a real subscription). |
 | Unlock Premium | SigStick | Premium client-side: no ads, 60 stickers per pack, unlimited packs. Server-enforced limits may still apply. Enabled by default. |
