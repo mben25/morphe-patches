@@ -66,7 +66,6 @@ every release. Highlights:
 | --- | --- | --- |
 | Unlock Pro | MT Capsule | Unlocks all pro features without a purchase. |
 | Remove Review Popup | MT Capsule | Never shows the "Leave positive review?" dialog. Enabled by default. |
-| Disable License Check | MT Capsule | Skips the pairip Play license check, which opened the Play Store when the capsule service started. Enabled by default. |
 | Unlock all premium features | StayFree | Every theme and custom app icon, without levels, pairing or sign-up. |
 | Unlock Premium | Windy | Premium UI and features client-side (server-side data still needs a real subscription). |
 | Unlock Premium | SigStick | Premium client-side: no ads, 60 stickers per pack, unlimited packs. Server-enforced limits may still apply. Enabled by default. |
@@ -78,6 +77,7 @@ every release. Highlights:
 | In-app QR scanner | StayFree | Scans the extension's pairing QR inside the app, via ZXing (no Play Services). |
 | Remove Tell us about yourself | StayFree | Never shows the demographic survey (gender, student, gamer, …). Enabled by default. |
 | Remove rating and survey popups | StayFree | Never shows the "Rate StayFree" dialog, the Play Store review sheet or the "Take the survey" popup. Enabled by default. |
+| Disable License Check | Universal (any app) | Skips the pairip Play license check, which opens the Play Store on launch in re-signed apps (MT Capsule, SigStick). Does nothing in apps without pairip. Enabled by default. |
 | Custom icon | Universal (any app) | Replaces the launcher icon with your own mipmap PNGs (same folder layout as YouTube's *Custom branding*). Disabled by default. |
 | AMOLED dark mode | DeviceInfo, Google Contacts, SigStick | Pure-black backgrounds; on DeviceInfo and Google Contacts it covers both the default palette and "Use system colors". |
 | Remove Donate Screen | DeviceInfo | Removes every entry into the Donate screen (Settings, overflow menu, About) and closes it if anything still opens it. |
