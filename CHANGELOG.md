@@ -1,3 +1,9 @@
+## [1.31.0](https://github.com/mben25/morphe-patches/compare/v1.30.0...v1.31.0) (2026-12-31)
+
+### ✨ New Features
+
+* remove Facebook and Google sign-in, skip forced update and maintenance screens, and hide promotions ([b1a337e](https://github.com/mben25/morphe-patches/commit/b1a337ed69256d017af81428aef5aea706cf67fa))
+
 ## [1.30.0](https://github.com/mben25/morphe-patches/compare/v1.29.0...v1.30.0) (2026-12-31)
 
 ### ✨ New Features

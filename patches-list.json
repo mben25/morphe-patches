@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.30.0",
+  "version": "1.31.0",
   "patches": [
     {
       "name": "AMOLED Dark Theme",
@@ -1147,6 +1147,32 @@
       "options": []
     },
     {
+      "name": "Hide Promotions",
+      "description": "Hides the Wheel of Fortune (banner and pop-up), the stories row on Home and the What's New pop-up.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "ma.inwi.win",
+          "name": "WIN by inwi",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#00E696",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.2.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Remove Ads Button",
       "description": "Removes the \"Remove Ads\" entry from the main overflow menu and the \"Remove Ads\" / \"Donate\" button from the About screen.",
       "default": false,
@@ -2184,6 +2210,34 @@
       "options": []
     },
     {
+      "name": "Remove Social Login",
+      "description": "Removes Facebook and Google sign-in: hides their buttons on the login, register and profile screens and strips the Facebook SDK and Google Sign-In components. Email login keeps working.",
+      "default": true,
+      "dependencies": [
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "ma.inwi.win",
+          "name": "WIN by inwi",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#00E696",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.2.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Remove Tell us about yourself",
       "description": "Never shows the \"Tell us about yourself\" screen (gender, social media fan, student, gamer, …) that asks for demographic information.",
       "default": true,
@@ -2340,6 +2394,32 @@
           "targets": [
             {
               "version": "491.10",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip Update & Maintenance Screens",
+      "description": "Stops the app from locking you out behind the forced update screen or the maintenance screen that WIN turns on remotely.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "ma.inwi.win",
+          "name": "WIN by inwi",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#00E696",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.2.1",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
