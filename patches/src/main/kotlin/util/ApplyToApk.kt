@@ -80,6 +80,9 @@ import app.strava.patches.theme.customRouteColorPatch
 import app.strava.patches.upsell.removeUpsellsPatch
 import kotlinx.coroutines.flow.collect
 import app.universal.patches.packagename.changePackageNamePatch
+import app.win.patches.login.removeSocialLoginPatch
+import app.win.patches.misc.hidePromotionsPatch
+import app.win.patches.misc.skipUpdateAndMaintenancePatch
 import app.win.patches.settings.mbenPatchesSettingsPatch
 import app.win.patches.telemetry.disableAllTelemetryPatch as winDisableAllTelemetryPatch
 import app.win.patches.telemetry.disableGoogleTelemetryPatch as winDisableGoogleTelemetryPatch
@@ -174,6 +177,9 @@ fun main(args: Array<String>) {
             "win" -> setOf(
                 winDisableAllTelemetryPatch,
                 winDisableGoogleTelemetryPatch,
+                removeSocialLoginPatch,
+                skipUpdateAndMaintenancePatch,
+                hidePromotionsPatch,
                 mbenPatchesSettingsPatch,
             )
 

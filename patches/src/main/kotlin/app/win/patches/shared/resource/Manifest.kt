@@ -86,3 +86,27 @@ fun Manifest.removeService(vararg services: String) =
  */
 fun Manifest.removeUsesPermission(vararg permissions: String) =
     removeManifestElements("uses-permission", *permissions, isRootLevel = true)
+
+/**
+ * Removes specified [activities] from the <application> element.
+ */
+fun Manifest.removeActivity(vararg activities: String) =
+    removeManifestElements("activity", *activities)
+
+/**
+ * Removes specified [providers] from the <application> element.
+ */
+fun Manifest.removeProvider(vararg providers: String) =
+    removeManifestElements("provider", *providers)
+
+/**
+ * Removes specified `<meta-data>` [names] from the <application> element.
+ */
+fun Manifest.removeMetaData(vararg names: String) =
+    removeManifestElements(META_DATA_TAG, *names)
+
+/**
+ * Removes specified package visibility entries (`<queries><package>`) from the <manifest> element.
+ */
+fun Manifest.removeQueriesPackage(vararg packages: String) =
+    removeManifestElements("package", *packages, isRootLevel = true)

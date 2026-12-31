@@ -43,16 +43,21 @@ public final class WinPatches {
     private WinPatches() {
     }
 
+    /** The app's Context; replaces FacebookSdk.getApplicationContext() once the SDK is removed. */
+    public static Context context() {
+        try {
+            return (Application) Class.forName("android.app.ActivityThread")
+                    .getMethod("currentApplication").invoke(null);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     private static boolean isOn(String key) {
         if (prefs == null) {
-            try {
-                Application app = (Application) Class.forName("android.app.ActivityThread")
-                        .getMethod("currentApplication").invoke(null);
-                if (app == null) return false;
-                prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-            } catch (Exception e) {
-                return false;
-            }
+            Context app = context();
+            if (app == null) return false;
+            prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         }
         return prefs.getBoolean(key, false);
     }

@@ -96,6 +96,9 @@ every release. Highlights:
 | Custom accent color / Custom map route color | Strava | Replace Strava orange app-wide, and the map route line color, with a color you pick. Disabled by default. |
 | Mben Patches Settings | WIN by inwi | Adds a "Mben patches" section to Settings with switches for a pure black (AMOLED) theme — WIN has no dark mode, so the light UI is force-inverted — and for using the system font instead of the app's fonts. Toggling restarts the app. Enabled by default. |
 | Disable Google Telemetry | WIN by inwi | Blocks Firebase/Google Analytics, Crashlytics, Performance, Sessions and FCM delivery metrics, and drops the Advertising ID permissions; push and Remote Config keep working. Enabled by default. |
+| Remove Social Login | WIN by inwi | Removes Facebook and Google sign-in: hides their buttons on the login, register and profile screens, and strips the Facebook SDK and Google Sign-In components. Email login keeps working. Enabled by default. |
+| Skip Update & Maintenance Screens | WIN by inwi | Stops WIN from remotely locking the app behind its forced-update or maintenance screen. Enabled by default. |
+| Hide Promotions | WIN by inwi | Hides the Wheel of Fortune banner and pop-up, the stories row on Home, and the What's New pop-up. Enabled by default. |
 | Disable All Telemetry | 9 apps | One switch per app that pulls in that app's full analytics/tracking removal. |
 
 Most telemetry and ad-removal patches ship **disabled by default** — enable the ones
@@ -111,7 +114,8 @@ promos` and `Extra settings screen` are enabled by default; its `AMOLED Dark The
 `Custom accent color`, `Custom map route color`, `Custom app name`, `Force password login`,
 `Unlock SuperUser debug console` and `Extract native libraries` are disabled.
 WIN by inwi's `Disable All Telemetry` (Smartlook session recording, Adjust, Facebook app events,
-Salesforce Marketing Cloud analytics/location/beacons), `Disable Google Telemetry` and
+Salesforce Marketing Cloud analytics/location/beacons), `Disable Google Telemetry`,
+`Remove Social Login`, `Skip Update & Maintenance Screens`, `Hide Promotions` and
 `Mben Patches Settings` are all enabled by default.
 
 ### ⚠️ Patches that need setup
