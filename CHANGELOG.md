@@ -1,3 +1,9 @@
+## [1.30.0](https://github.com/mben25/morphe-patches/compare/v1.29.0...v1.30.0) (2026-12-31)
+
+### ✨ New Features
+
+* add WIN by inwi telemetry blocking and a Mben patches settings section with AMOLED theme and system font ([dae54f0](https://github.com/mben25/morphe-patches/commit/dae54f0a1cc84db6d6e19e0d4672e997d289445f))
+
 ## [1.29.0](https://github.com/mben25/morphe-patches/compare/v1.28.0...v1.29.0) (2026-12-24)
 
 ### ✨ New Features

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.29.0",
+  "version": "1.30.0",
   "patches": [
     {
       "name": "AMOLED Dark Theme",
@@ -720,6 +720,34 @@
       "options": []
     },
     {
+      "name": "Disable All Telemetry",
+      "description": "Stops Smartlook session recording, Adjust attribution, Facebook app events and Salesforce Marketing Cloud analytics, location and beacon tracking. Facebook login and push notifications keep working.",
+      "default": true,
+      "dependencies": [
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "ma.inwi.win",
+          "name": "WIN by inwi",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#00E696",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.2.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable App Rating Prompt",
       "description": "Removes the Play In-App Review (\"rate this app\") prompt launched from MainActivity.onCreate, so the review dialog is never requested.",
       "default": false,
@@ -744,6 +772,34 @@
             },
             {
               "version": "6.4.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Google Telemetry",
+      "description": "Blocks Firebase / Google Analytics events, Crashlytics, Performance Monitoring, Sessions and FCM delivery metrics, and removes the Advertising ID and AdServices attribution permissions. Push notifications and Remote Config keep working.",
+      "default": true,
+      "dependencies": [
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "ma.inwi.win",
+          "name": "WIN by inwi",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#00E696",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.2.1",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1309,6 +1365,34 @@
           "targets": [
             {
               "version": "20.20.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Mben Patches Settings",
+      "description": "Adds a \"Mben patches\" section to Settings with switches for a pure black (AMOLED) theme and for using the system font instead of the app's fonts.",
+      "default": true,
+      "dependencies": [
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "ma.inwi.win",
+          "name": "WIN by inwi",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#00E696",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.2.1",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
