@@ -20,6 +20,7 @@ an in-app QR scanner).
 | Speedtest by Ookla | `org.zwanoo.android.speedtest` | 7.1.5, 7.1.2, 7.1.1 | APK |
 | StayFree | `com.burockgames.timeclocker` | 20.20.0 | XAPK |
 | Strava | `com.strava` | 491.10 | XAPK |
+| WIN by inwi | `ma.inwi.win` | 3.2.1 | XAPK |
 | Windy | `com.windyty.android` | 51.5.0, 51.4.4, 51.3.2, 51.2.1, 51.0.1 | APK |
 
 Any app not listed above is **not** supported by this bundle.
@@ -45,6 +46,9 @@ A few targets need the right APK:
 - **Strava:** give Morphe Manager the original `.xapk` and let it merge the splits.
   The base `com.strava.apk` on its own ships no native libraries and declares required
   ABI/density splits, so it will not install.
+- **WIN by inwi:** give Morphe Manager the original `.xapk` and let it merge the splits.
+  The base `ma.inwi.win` APK ships no native libraries and declares required ABI/density
+  splits, so it will not install on its own.
 - **Salaat First** is often passed around as a merged APK that has lost its
   `META-INF/services` files. Without them the online city search (the only one that
   understands Arabic) and the official Moroccan timetable silently fail.
@@ -90,7 +94,9 @@ every release. Highlights:
 | Extra settings screen | Strava | Adds an "Extra Settings" row to Settings with runtime toggles for the upsell groups, celebration pop-ups and a recording-screen touch lock. Enabled by default. |
 | Unlock share designs | Strava | Every share-image/sticker design becomes selectable. Enabled by default. |
 | Custom accent color / Custom map route color | Strava | Replace Strava orange app-wide, and the map route line color, with a color you pick. Disabled by default. |
-| Disable All Telemetry | 8 apps | One switch per app that pulls in that app's full analytics/tracking removal. |
+| Mben Patches Settings | WIN by inwi | Adds a "Mben patches" section to Settings with switches for a pure black (AMOLED) theme — WIN has no dark mode, so the light UI is force-inverted — and for using the system font instead of the app's fonts. Toggling restarts the app. Enabled by default. |
+| Disable Google Telemetry | WIN by inwi | Blocks Firebase/Google Analytics, Crashlytics, Performance, Sessions and FCM delivery metrics, and drops the Advertising ID permissions; push and Remote Config keep working. Enabled by default. |
+| Disable All Telemetry | 9 apps | One switch per app that pulls in that app's full analytics/tracking removal. |
 
 Most telemetry and ad-removal patches ship **disabled by default** — enable the ones
 you want in Morphe Manager. Every DeviceInfo patch (including `AMOLED Dark Theme`,
@@ -104,6 +110,9 @@ Embrace, Sentry, Facebook, Google Analytics, Iterable and Mapbox telemetry), `Re
 promos` and `Extra settings screen` are enabled by default; its `AMOLED Dark Theme`,
 `Custom accent color`, `Custom map route color`, `Custom app name`, `Force password login`,
 `Unlock SuperUser debug console` and `Extract native libraries` are disabled.
+WIN by inwi's `Disable All Telemetry` (Smartlook session recording, Adjust, Facebook app events,
+Salesforce Marketing Cloud analytics/location/beacons), `Disable Google Telemetry` and
+`Mben Patches Settings` are all enabled by default.
 
 ### ⚠️ Patches that need setup
 
