@@ -1,3 +1,9 @@
+## [1.32.2](https://github.com/mben25/morphe-patches/compare/v1.32.1...v1.32.2) (2027-01-01)
+
+### 🐛 Bug Fixes
+
+* render the AMOLED theme in pure black instead of dark gray ([30b7f80](https://github.com/mben25/morphe-patches/commit/30b7f80e3dcbfac3991a44424363b834dfa5afa6))
+
 ## [1.32.1](https://github.com/mben25/morphe-patches/compare/v1.32.0...v1.32.1) (2027-01-01)
 
 ### 🐛 Bug Fixes

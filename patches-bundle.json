@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-01T01:31:00",
-  "description": "## [1.32.1](https://github.com/mben25/morphe-patches/compare/v1.32.0...v1.32.1) (2027-01-01)\n\n### 🐛 Bug Fixes\n\n* open the Mben patches settings from a Menu tab card and an app icon shortcut ([e13a701](https://github.com/mben25/morphe-patches/commit/e13a70128754218ac294d8b13ee433c660ee1e6a))",
-  "download_url": "https://github.com/mben25/morphe-patches/releases/download/v1.32.1/patches-1.32.1.mpp",
+  "created_at": "2027-01-01T01:49:17",
+  "description": "## [1.32.2](https://github.com/mben25/morphe-patches/compare/v1.32.1...v1.32.2) (2027-01-01)\n\n### 🐛 Bug Fixes\n\n* render the AMOLED theme in pure black instead of dark gray ([30b7f80](https://github.com/mben25/morphe-patches/commit/30b7f80e3dcbfac3991a44424363b834dfa5afa6))",
+  "download_url": "https://github.com/mben25/morphe-patches/releases/download/v1.32.2/patches-1.32.2.mpp",
   "signature_download_url": "",
-  "version": "1.32.1"
+  "version": "1.32.2"
 }
