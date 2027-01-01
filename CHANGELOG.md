@@ -1,3 +1,9 @@
+## [1.32.1](https://github.com/mben25/morphe-patches/compare/v1.32.0...v1.32.1) (2027-01-01)
+
+### 🐛 Bug Fixes
+
+* open the Mben patches settings from a Menu tab card and an app icon shortcut ([e13a701](https://github.com/mben25/morphe-patches/commit/e13a70128754218ac294d8b13ee433c660ee1e6a))
+
 ## [1.32.0](https://github.com/mben25/morphe-patches/compare/v1.31.1...v1.32.0) (2027-01-01)
 
 ### ✨ New Features

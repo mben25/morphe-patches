@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-01T01:16:21",
-  "description": "## [1.32.0](https://github.com/mben25/morphe-patches/compare/v1.31.1...v1.32.0) (2027-01-01)\n\n### ✨ New Features\n\n* hide the rating pop-up and turn the AMOLED theme on by default with a black login screen ([c186053](https://github.com/mben25/morphe-patches/commit/c186053d93848cdc0ffa1125e12aa37e85849140))",
-  "download_url": "https://github.com/mben25/morphe-patches/releases/download/v1.32.0/patches-1.32.0.mpp",
+  "created_at": "2027-01-01T01:31:00",
+  "description": "## [1.32.1](https://github.com/mben25/morphe-patches/compare/v1.32.0...v1.32.1) (2027-01-01)\n\n### 🐛 Bug Fixes\n\n* open the Mben patches settings from a Menu tab card and an app icon shortcut ([e13a701](https://github.com/mben25/morphe-patches/commit/e13a70128754218ac294d8b13ee433c660ee1e6a))",
+  "download_url": "https://github.com/mben25/morphe-patches/releases/download/v1.32.1/patches-1.32.1.mpp",
   "signature_download_url": "",
-  "version": "1.32.0"
+  "version": "1.32.1"
 }

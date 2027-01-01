@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.32.0",
+  "version": "1.32.1",
   "patches": [
     {
       "name": "AMOLED Dark Theme",
@@ -1429,7 +1429,7 @@
     },
     {
       "name": "Mben Patches Settings",
-      "description": "Adds a \"Mben patches\" section to Settings with switches for a pure black (AMOLED) theme and for using the system font instead of the app's fonts.",
+      "description": "Adds a \"Mben patches\" section to Settings with switches for a pure black (AMOLED) theme and for using the system font instead of the app's fonts. Open it from the \"Mben patches\" card at the bottom of the Menu tab or by long-pressing the app icon.",
       "default": true,
       "dependencies": [
         "ResourcePatch"
