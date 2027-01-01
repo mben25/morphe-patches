@@ -1,3 +1,9 @@
+## [1.32.0](https://github.com/mben25/morphe-patches/compare/v1.31.1...v1.32.0) (2027-01-01)
+
+### ✨ New Features
+
+* hide the rating pop-up and turn the AMOLED theme on by default with a black login screen ([c186053](https://github.com/mben25/morphe-patches/commit/c186053d93848cdc0ffa1125e12aa37e85849140))
+
 ## [1.31.1](https://github.com/mben25/morphe-patches/compare/v1.31.0...v1.31.1) (2027-01-01)
 
 ### 🐛 Bug Fixes

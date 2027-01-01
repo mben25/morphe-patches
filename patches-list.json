@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.31.1",
+  "version": "1.32.0",
   "patches": [
     {
       "name": "AMOLED Dark Theme",
@@ -1149,6 +1149,32 @@
     {
       "name": "Hide Promotions",
       "description": "Hides the Wheel of Fortune (banner and pop-up), the stories row on Home and the What's New pop-up.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "ma.inwi.win",
+          "name": "WIN by inwi",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#00E696",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "3.2.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Rate App Popup",
+      "description": "Stops the \"Do you like the win app?\" rating pop-up from showing.",
       "default": true,
       "dependencies": [],
       "compatiblePackages": [
