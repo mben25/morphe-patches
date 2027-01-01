@@ -59,7 +59,7 @@ public final class WinPatches {
             if (app == null) return false;
             prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         }
-        return prefs.getBoolean(key, false);
+        return prefs.getBoolean(key, KEY_AMOLED.equals(key)); // AMOLED is on until switched off
     }
 
     /** Wraps every AppCompatDelegate.setDefaultNightMode argument. */

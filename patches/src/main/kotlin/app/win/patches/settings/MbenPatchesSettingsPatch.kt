@@ -90,6 +90,17 @@ private val mbenPatchesSettingsResourcePatch = resourcePatch {
             if (patched.size != APP_THEMES.size) throw PatchException("App themes not found: $APP_THEMES")
         }
 
+        // Login v2's whole background is a mint→white radial gradient that force-dark leaves light;
+        // a night variant gives it the AMOLED black the other screens get.
+        get("res/drawable-night/login_background.xml").apply { parentFile.mkdirs() }.writeText(
+            """
+                <?xml version="1.0" encoding="utf-8"?>
+                <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+                    <solid android:color="#000000" />
+                </shape>
+            """.trimIndent(),
+        )
+
         // Empty column under the cache section; the extension fills it at runtime. Tagged rather
         // than given an id so no new resource id is needed (DataBinding ignores non-binding tags).
         document("res/layout/activity_settings.xml").use { doc ->

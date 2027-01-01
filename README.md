@@ -48,7 +48,9 @@ A few targets need the right APK:
   ABI/density splits, so it will not install.
 - **WIN by inwi:** give Morphe Manager the original `.xapk` and let it merge the splits.
   The base `ma.inwi.win` APK ships no native libraries and declares required ABI/density
-  splits, so it will not install on its own.
+  splits, so it will not install on its own. Use a bundle with the `arm64_v8a` split (e.g.
+  from Aurora Store): an `armeabi_v7a`-only bundle runs as 32-bit and Android shows an
+  "isn't compatible with the latest version of Android" warning no patch can remove.
 - **Salaat First** is often passed around as a merged APK that has lost its
   `META-INF/services` files. Without them the online city search (the only one that
   understands Arabic) and the official Moroccan timetable silently fail.
@@ -94,11 +96,12 @@ every release. Highlights:
 | Extra settings screen | Strava | Adds an "Extra Settings" row to Settings with runtime toggles for the upsell groups, celebration pop-ups and a recording-screen touch lock. Enabled by default. |
 | Unlock share designs | Strava | Every share-image/sticker design becomes selectable. Enabled by default. |
 | Custom accent color / Custom map route color | Strava | Replace Strava orange app-wide, and the map route line color, with a color you pick. Disabled by default. |
-| Mben Patches Settings | WIN by inwi | Adds a "Mben patches" section to Settings with switches for a pure black (AMOLED) theme — WIN has no dark mode, so the light UI is force-inverted — and for using the system font instead of the app's fonts. Toggling restarts the app. Enabled by default. |
+| Mben Patches Settings | WIN by inwi | Adds a "Mben patches" section to Settings with switches for a pure black (AMOLED) theme — on by default; WIN has no dark mode, so the light UI is force-inverted and the gradient login screen turns black — and for using the system font instead of the app's fonts. Toggling restarts the app. Enabled by default. |
 | Disable Google Telemetry | WIN by inwi | Blocks Firebase/Google Analytics, Crashlytics, Performance, Sessions and FCM delivery metrics, and drops the Advertising ID permissions; push and Remote Config keep working. Enabled by default. |
 | Remove Social Login | WIN by inwi | Removes Facebook and Google sign-in: hides their buttons on the login, register and profile screens, and strips the Facebook SDK and Google Sign-In components. Email login keeps working. Enabled by default. |
 | Skip Update & Maintenance Screens | WIN by inwi | Stops WIN from remotely locking the app behind its forced-update or maintenance screen. Enabled by default. |
 | Hide Promotions | WIN by inwi | Hides the Wheel of Fortune banner and pop-up, the stories row on Home, and the What's New pop-up. Enabled by default. |
+| Hide Rate App Popup | WIN by inwi | Stops the "Do you like the win app?" rating pop-up from showing. Enabled by default. |
 | Disable All Telemetry | 9 apps | One switch per app that pulls in that app's full analytics/tracking removal. |
 
 Most telemetry and ad-removal patches ship **disabled by default** — enable the ones
@@ -115,8 +118,8 @@ promos` and `Extra settings screen` are enabled by default; its `AMOLED Dark The
 `Unlock SuperUser debug console` and `Extract native libraries` are disabled.
 WIN by inwi's `Disable All Telemetry` (Smartlook session recording, Adjust, Facebook app events,
 Salesforce Marketing Cloud analytics/location/beacons), `Disable Google Telemetry`,
-`Remove Social Login`, `Skip Update & Maintenance Screens`, `Hide Promotions` and
-`Mben Patches Settings` are all enabled by default.
+`Remove Social Login`, `Skip Update & Maintenance Screens`, `Hide Promotions`,
+`Hide Rate App Popup` and `Mben Patches Settings` are all enabled by default.
 
 ### ⚠️ Patches that need setup
 

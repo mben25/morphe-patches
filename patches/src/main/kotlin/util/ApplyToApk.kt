@@ -82,6 +82,7 @@ import kotlinx.coroutines.flow.collect
 import app.universal.patches.packagename.changePackageNamePatch
 import app.win.patches.login.removeSocialLoginPatch
 import app.win.patches.misc.hidePromotionsPatch
+import app.win.patches.misc.hideRateAppPopupPatch
 import app.win.patches.misc.skipUpdateAndMaintenancePatch
 import app.win.patches.settings.mbenPatchesSettingsPatch
 import app.win.patches.telemetry.disableAllTelemetryPatch as winDisableAllTelemetryPatch
@@ -180,6 +181,7 @@ fun main(args: Array<String>) {
                 removeSocialLoginPatch,
                 skipUpdateAndMaintenancePatch,
                 hidePromotionsPatch,
+                hideRateAppPopupPatch,
                 mbenPatchesSettingsPatch,
             )
 
