@@ -29,7 +29,7 @@ import java.util.Locale;
  * Runtime side of WIN's "Mben patches" settings section.
  *
  * - AMOLED: the app has no dark theme, so the toggle switches AppCompat to night mode and the
- *   patched themes allow HWUI force-dark, which inverts the light UI (white becomes #000000) for
+ *   patched themes allow HWUI force-dark, which inverts the light UI (white becomes #1B1B1B; surface colors get black night values) for
  *   both Views and Compose.
  * - System font: every resource font (Views via ResourcesCompat, Compose via Resources.getFont)
  *   is swapped for the system sans-serif at the weight its resource name implies.
@@ -120,7 +120,7 @@ public final class WinPatches {
         TextView summaryStyle = root.findViewById(res.getIdentifier("settingsCacheSubTitle", "id", pkg));
 
         View separator = new View(activity);
-        int separatorColor = res.getIdentifier("colorLightGray", "color", pkg);
+        int separatorColor = res.getIdentifier("gray_100", "color", pkg);
         separator.setBackgroundColor(separatorColor != 0 ? activity.getColor(separatorColor) : 0xFFE0E0E0);
         section.addView(separator, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(activity, 2)));
 

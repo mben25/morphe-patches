@@ -28,8 +28,8 @@ import org.w3c.dom.Element
 //
 // AMOLED: WIN has no dark theme (AppTheme / Theme.Win extend AppCompat *Light*, values-night
 // only recolors the Salesforce chat). With night mode on and `android:forceDarkAllowed`, HWUI
-// force-dark inverts every light color, so white surfaces render #000000 for Views and Compose
-// alike. GuestActivity forces MODE_NIGHT_NO, so every app call to setDefaultNightMode is routed
+// force-dark inverts every light color (white to #1B1B1B) for Views and Compose alike; the
+// surface colors get black night values for true black. GuestActivity forces MODE_NIGHT_NO, so every app call to setDefaultNightMode is routed
 // through the extension, and Application.onCreate applies the mode at startup.
 //
 // System font: Views load fonts through ResourcesCompat's core `loadFont` (cache, file and
@@ -39,6 +39,9 @@ import org.w3c.dom.Element
 private const val SETTINGS_ACTIVITY = "Lma/inwi/noor/ui/settings/SettingsActivity;"
 private const val NIGHT_MODE = "Landroidx/appcompat/app/AppCompatDelegate;->setDefaultNightMode(I)V"
 private val APP_THEMES = setOf("AppTheme", "Theme.Win")
+private val AMOLED_COLORS = listOf(
+    "white_four", "base_white", "white_three", "colorLightGray", "gray_50", "background_grey_light",
+)
 
 /** Manifest-declared, so R8 keeps the name. */
 private object ApplicationOnCreateFingerprint : Fingerprint(
@@ -96,6 +99,21 @@ private val mbenPatchesSettingsResourcePatch = resourcePatch {
                     )
                 }
             if (patched.size != APP_THEMES.size) throw PatchException("App themes not found: $APP_THEMES")
+        }
+
+        // Force-dark maps lightness L to 110 - L, so white lands on #1B1B1B, not black. Night copies of
+        // the app's surface whites set to black: force-dark keeps dark backgrounds and lightens dark
+        // text, so `white_four` text on pink buttons stays white. Strokes/dividers (gray_100,
+        // bg_complaint_cell2) keep their light value so force-dark leaves them visible.
+        document("res/values-night/colors.xml").use { doc ->
+            AMOLED_COLORS.forEach { name ->
+                doc.documentElement.appendChild(
+                    doc.createElement("color").apply {
+                        setAttribute("name", name)
+                        textContent = "#ff000000"
+                    },
+                )
+            }
         }
 
         // Login v2's whole background is a mint→white radial gradient that force-dark leaves light;
