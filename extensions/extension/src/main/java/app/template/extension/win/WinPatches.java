@@ -5,17 +5,24 @@ import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.ShortcutInfo;
+import android.content.pm.ShortcutManager;
 import android.content.res.Resources;
+import android.graphics.PorterDuff;
 import android.graphics.Typeface;
+import android.graphics.drawable.Icon;
 import android.os.Build;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
 
+import java.util.Collections;
 import java.util.Locale;
 
 /**
@@ -35,6 +42,8 @@ public final class WinPatches {
     private static final String KEY_AMOLED = "amoled";
     private static final String KEY_SYSTEM_FONT = "system_font";
     private static final String SECTION_TAG = "mben_patches_section";
+    private static final String MENU_TAG = "mben_patches_menu";
+    private static final String SETTINGS_ACTIVITY = "ma.inwi.noor.ui.settings.SettingsActivity";
 
     private static final int MODE_NIGHT_YES = 2;
 
@@ -164,6 +173,66 @@ public final class WinPatches {
             view.setTextColor(style.getTextColors());
         }
         return view;
+    }
+
+    /** WIN 3.2.1 never opens its Settings screen, so the section is reached from here and the Menu tab. */
+    private static Intent settingsIntent(Context context) {
+        return new Intent(Intent.ACTION_VIEW).setClassName(context.getPackageName(), SETTINGS_ACTIVITY);
+    }
+
+    /** Called from Application.onCreate: long-press shortcut on the launcher icon. */
+    @android.annotation.TargetApi(25)
+    public static void publishShortcut() {
+        if (Build.VERSION.SDK_INT < 25) return;
+        Context app = context();
+        if (app == null) return;
+        try {
+            ShortcutManager manager = app.getSystemService(ShortcutManager.class);
+            int icon = app.getResources().getIdentifier("core_designsystem_ic_settings2_actif", "drawable", app.getPackageName());
+            ShortcutInfo.Builder info = new ShortcutInfo.Builder(app, "mben_patches")
+                    .setShortLabel("Mben patches")
+                    .setIntent(settingsIntent(app));
+            if (icon != 0) info.setIcon(Icon.createWithResource(app, icon));
+            manager.addDynamicShortcuts(Collections.singletonList(info.build()));
+        } catch (Exception ignored) {
+            // Rate-limited or no launcher support: the Menu tab card still works.
+        }
+    }
+
+    /** Called at the start of MenuFragment.onViewCreated; fills the placeholder under the menu list with WIN's own group/card layouts. */
+    public static void addMenuSection(View root) {
+        ViewGroup section = root.findViewWithTag(MENU_TAG);
+        if (section == null || section.getChildCount() > 0) return;
+        Context context = root.getContext();
+        Resources res = context.getResources();
+        String pkg = context.getPackageName();
+        LayoutInflater inflater = LayoutInflater.from(context);
+
+        View group = inflater.inflate(res.getIdentifier("item_menu_group", "layout", pkg), section, false);
+        ((TextView) group.findViewById(res.getIdentifier("menu_title", "id", pkg))).setText("Mben patches");
+        group.findViewById(res.getIdentifier("menu_items_list", "id", pkg)).setVisibility(View.GONE);
+        section.addView(group);
+
+        // Same spacing as the grid: 8dp list margin + GridSpacingItemDecoration(2, 8dp, includeEdge).
+        LinearLayout row = new LinearLayout(context);
+        row.setPadding(dp(context, 12), dp(context, 8), dp(context, 12), dp(context, 16));
+        View card = inflater.inflate(res.getIdentifier("item_menu_group_item", "layout", pkg), row, false);
+        ((TextView) card.findViewById(res.getIdentifier("menu_item_title", "id", pkg))).setText("Patch settings");
+        ImageView icon = card.findViewById(res.getIdentifier("ic_menu", "id", pkg));
+        int iconId = res.getIdentifier("core_designsystem_ic_settings_2", "drawable", pkg);
+        if (iconId != 0) icon.setImageResource(iconId);
+        int violet = res.getIdentifier("violet_700", "color", pkg);
+        if (violet != 0) icon.setColorFilter(context.getColor(violet), PorterDuff.Mode.SRC_IN);
+        card.setOnClickListener(v -> context.startActivity(settingsIntent(context)));
+        row.addView(card, cell(context));
+        row.addView(new View(context), cell(context)); // empty second column
+        section.addView(row);
+    }
+
+    private static LinearLayout.LayoutParams cell(Context context) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        lp.setMargins(dp(context, 4), dp(context, 4), dp(context, 4), dp(context, 4));
+        return lp;
     }
 
     private static void restart(Activity activity) {

@@ -55,6 +55,14 @@ private object SettingsOnCreateFingerprint : Fingerprint(
     parameters = listOf("Landroid/os/Bundle;"),
 )
 
+/** Kept by name: the nav graph references the fragment class. */
+private object MenuOnViewCreatedFingerprint : Fingerprint(
+    definingClass = "Lma/inwi/noor/ui/menu/MenuFragment;",
+    name = "onViewCreated",
+    returnType = "V",
+    parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;"),
+)
+
 /** `ResourcesCompat.loadFont(Context, Resources, TypedValue, id, style, FontCallback, Handler, Z, Z)`. */
 private object ResourcesCompatLoadFontFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
@@ -103,26 +111,39 @@ private val mbenPatchesSettingsResourcePatch = resourcePatch {
 
         // Empty column under the cache section; the extension fills it at runtime. Tagged rather
         // than given an id so no new resource id is needed (DataBinding ignores non-binding tags).
-        document("res/layout/activity_settings.xml").use { doc ->
-            doc.documentElement.appendChild(
-                doc.createElement("LinearLayout").apply {
-                    setAttribute("android:tag", "mben_patches_section")
-                    setAttribute("android:orientation", "vertical")
-                    setAttribute("android:layout_width", "match_parent")
-                    setAttribute("android:layout_height", "wrap_content")
-                    setAttribute("app:layout_constraintStart_toStartOf", "parent")
-                    setAttribute("app:layout_constraintTop_toBottomOf", "@id/settingsCacheButton")
-                },
-            )
+        // layout-ar is a separate copy Arabic users get, so it needs the placeholder too.
+        listOf("res/layout/activity_settings.xml", "res/layout-ar/activity_settings.xml")
+            .filter { get(it).exists() }
+            .forEach { path -> document(path).use { it.appendPlaceholder("mben_patches_section", "@id/settingsCacheButton") } }
+
+        // WIN 3.2.1 has no way into Settings, so the Menu tab gets a "Mben patches" card under its list.
+        document("res/layout/fragment_menu.xml").use { doc ->
+            val list = doc.getElementsByTagName("androidx.recyclerview.widget.RecyclerView").item(0) as? Element
+                ?: throw PatchException("Menu list not found")
+            doc.appendPlaceholder("mben_patches_menu", "@id/menu_list", list.parentNode as Element)
         }
     }
+}
+
+private fun org.w3c.dom.Document.appendPlaceholder(tag: String, below: String, parent: Element = documentElement) {
+    parent.appendChild(
+        createElement("LinearLayout").apply {
+            setAttribute("android:tag", tag)
+            setAttribute("android:orientation", "vertical")
+            setAttribute("android:layout_width", "match_parent")
+            setAttribute("android:layout_height", "wrap_content")
+            setAttribute("app:layout_constraintStart_toStartOf", "parent")
+            setAttribute("app:layout_constraintTop_toBottomOf", below)
+        },
+    )
 }
 
 @Suppress("unused")
 val mbenPatchesSettingsPatch = bytecodePatch(
     name = "Mben Patches Settings",
     description = "Adds a \"Mben patches\" section to Settings with switches for a pure black " +
-        "(AMOLED) theme and for using the system font instead of the app's fonts.",
+        "(AMOLED) theme and for using the system font instead of the app's fonts. Open it from the " +
+        "\"Mben patches\" card at the bottom of the Menu tab or by long-pressing the app icon.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_WIN)
@@ -166,7 +187,14 @@ val mbenPatchesSettingsPatch = bytecodePatch(
                 invoke-static {v0}, $EXTENSION->nightMode(I)I
                 move-result v0
                 invoke-static {v0}, $NIGHT_MODE
+                invoke-static {}, $EXTENSION->publishShortcut()V
             """,
+        )
+
+        // p1 is still the fragment's root view at index 0.
+        MenuOnViewCreatedFingerprint.method.addInstruction(
+            0,
+            "invoke-static {p1}, $EXTENSION->addMenuSection(Landroid/view/View;)V",
         )
 
         SettingsOnCreateFingerprint.method.apply {
