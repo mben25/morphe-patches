@@ -1,3 +1,9 @@
+## [1.31.1](https://github.com/mben25/morphe-patches/compare/v1.31.0...v1.31.1) (2027-01-01)
+
+### 🐛 Bug Fixes
+
+* stop WIN crashing on launch because the extension code was stripped from the build ([414e521](https://github.com/mben25/morphe-patches/commit/414e521d3cb3fb2ae1bdf890584bf69a35fa2918))
+
 ## [1.31.0](https://github.com/mben25/morphe-patches/compare/v1.30.0...v1.31.0) (2026-12-31)
 
 ### ✨ New Features
